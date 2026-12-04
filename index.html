@@ -36,10 +36,17 @@ h2{font-size:clamp(30px,3.8vw,44px);line-height:1.08;margin:0 0 14px;text-wrap:b
 .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25)}
 .ico svg{width:24px;height:24px;stroke:var(--cy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(142,160,189,.14) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* motion */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+#prog{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--cy),var(--sky),var(--or));z-index:20}
+.w{display:inline-block;opacity:0;transform:translateY(.5em);animation:wi .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes wi{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.w{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div id="prog" aria-hidden="true"></div>
 
 <style>
 nav{position:sticky;top:0;z-index:10;background:rgba(7,13,26,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
@@ -53,7 +60,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);fl
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top"><img src="logo-white.png" alt="" width="36" height="36">PMG Networks</a>
-  <div class="nl"><a href="#solutions">Solutions</a><a href="#products">Products</a><a href="#academy">Academy</a><a href="#ai">AI Studio</a><a href="#faq">FAQ</a><a class="btn p" href="#contact">Get a quote</a></div>
+  <div class="nl"><a href="#solutions">Solutions</a><a href="#how">How we work</a><a href="#products">Products</a><a href="#academy">Academy</a><a href="#ai">AI Studio</a><a href="#faq">FAQ</a><a class="btn p" href="#contact">Get a quote</a></div>
 </div></nav>
 
 <style>
@@ -68,7 +75,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);fl
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .kpi{display:flex;gap:34px;flex-wrap:wrap;margin-top:38px}
 .kpi div{color:var(--mut);font-size:14px}.kpi b{display:block;color:var(--ink);font:700 28px "Space Grotesk",sans-serif}
-.con{background:#0A1222;border:1px solid var(--ln);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(34,211,238,.05);overflow:hidden}
+.con{transform:perspective(1400px) rotateX(calc(var(--tilt,1)*14deg)) scale(calc(1 - var(--tilt,1)*.05));transform-origin:50% 0;transition:transform .1s linear;background:#0A1222;border:1px solid var(--ln);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(34,211,238,.05);overflow:hidden}
 .cbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--ln);font-size:13px;color:var(--mut)}
 .cbar i{width:11px;height:11px;border-radius:50%;background:#26324D}.cbar i:nth-child(1){background:#F87171}.cbar i:nth-child(2){background:var(--yel)}.cbar i:nth-child(3){background:var(--gr)}
 .cbar span{margin-left:8px}
@@ -85,7 +92,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);fl
     <h1>Networks that <span>just work</span>.</h1>
     <p class="sub">We design, supply and support switching, Wi-Fi, security and CCTV for offices, schools, hotels and shops. And we teach networking for free.</p>
     <div class="cta"><a class="btn p" href="#contact">Get a free quote</a><a class="btn s" href="#academy">Learn networking free</a></div>
-    <div class="kpi"><div><b>8</b>solution areas</div><div><b>16+</b>free lessons</div><div><b>24h</b>quote reply</div></div>
+    <div class="kpi"><div><b data-c="8">8</b>solution areas</div><div><b data-c="16" data-sfx="+">16+</b>free lessons</div><div><b data-c="24" data-sfx="h">24h</b>quote reply</div></div>
   </div>
   <div class="con" aria-label="Example switch console session">
     <div class="cbar"><i></i><i></i><i></i><span>core-sw01 · console</span></div>
@@ -105,21 +112,57 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);fl
   <div class="grid" id="sol"></div>
 </div></section>
 
-<style>.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
-.step{position:relative;padding:26px 22px;border:1px solid var(--ln);border-radius:16px;background:var(--pn)}
-.step::before{counter-increment:s;content:"0" counter(s);font:700 15px "Space Grotesk",Inter,sans-serif;color:var(--bg);background:var(--cy);border-radius:8px;padding:4px 9px}
-.step h3{margin:14px 0 6px;font-size:19px}.step p{margin:0;color:var(--mut);font-size:15px}
-.step:not(:last-child)::after{content:"";position:absolute;top:40px;right:-19px;width:20px;height:2px;background:linear-gradient(90deg,var(--cy),transparent)}
-@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.step::after{display:none}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}</style>
-<section class="band" style="background:var(--bg2)"><div class="wrap">
-  <h2>How we work</h2>
-  <p class="lead">Clear steps, clear prices, no surprises.</p>
-  <div class="steps">
-    <div class="step"><h3>Assess</h3><p>We understand your site, users and budget. A short call or a visit.</p></div>
-    <div class="step"><h3>Design</h3><p>Right-sized design and a clear quote: no overspend, room to grow.</p></div>
-    <div class="step"><h3>Supply and set up</h3><p>Genuine products, configured, labelled and tested before handover.</p></div>
-    <div class="step"><h3>Support</h3><p>Documentation, warranty help and support when you need it.</p></div>
+<style>
+.story .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px}
+.sv{position:sticky;top:90px;height:min(78vh,560px);align-self:start;background:linear-gradient(180deg,var(--pn2),var(--pn));border:1px solid var(--ln);border-radius:20px;overflow:hidden}
+.sv svg{width:100%;height:100%;display:block}
+.st{display:grid}
+.stp{min-height:72vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
+.stp.on{opacity:1}
+.stp b{font:700 15px "Space Grotesk",Inter,sans-serif;color:var(--bg);background:var(--cy);border-radius:8px;padding:4px 10px;align-self:flex-start}
+.stp h3{font-size:clamp(26px,3vw,36px);margin:14px 0 10px}.stp p{color:var(--mut);font-size:18px;margin:0;max-width:44ch}
+.g1,.g2,.g3,.g4{transition:opacity .8s,transform .8s}
+.sv .g2 path{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.6s ease}
+.sv[data-s="2"] .g2 path,.sv[data-s="3"] .g2 path,.sv[data-s="4"] .g2 path{stroke-dashoffset:0}
+.sv .g3 g{opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center;transition:opacity .6s,transform .6s cubic-bezier(.3,1.6,.5,1)}
+.sv[data-s="3"] .g3 g,.sv[data-s="4"] .g3 g{opacity:1;transform:none}
+.sv .g3 g:nth-child(2){transition-delay:.1s}.sv .g3 g:nth-child(3){transition-delay:.2s}.sv .g3 g:nth-child(4){transition-delay:.3s}.sv .g3 g:nth-child(5){transition-delay:.4s}.sv .g3 g:nth-child(6){transition-delay:.5s}
+.sv .scan{opacity:0;transition:opacity .6s}.sv[data-s="1"] .scan{opacity:1;animation:scan 2.4s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateX(-40px)}50%{transform:translateX(460px)}}
+.sv .g4{opacity:0}.sv[data-s="4"] .g4{opacity:1}
+.sv .led{fill:#1C2942;transition:fill .4s}.sv[data-s="4"] .led{fill:var(--gr);filter:drop-shadow(0 0 6px rgba(52,211,153,.8))}
+.sv .pk{opacity:0}.sv[data-s="4"] .pk{opacity:1}
+@keyframes mv1{from{offset-distance:0%}to{offset-distance:100%}}
+.pk{offset-rotate:0deg;animation:mv1 2.6s linear infinite}
+.lbl{font:600 13px Inter,sans-serif;fill:#8EA0BD}
+@media(max-width:860px){.story .wrap{grid-template-columns:minmax(0,1fr)}.sv{top:64px;height:44vh;z-index:2}.stp{min-height:60vh}}
+</style>
+<section class="band story" id="how"><div class="wrap">
+  <div class="sv" id="sv" data-s="0" aria-hidden="true">
+    <svg viewBox="0 0 520 520">
+      <g class="g1"><rect x="30" y="30" width="460" height="460" rx="18" fill="none" stroke="#1C2942" stroke-dasharray="6 8"/><text x="50" y="62" class="lbl">Your site</text>
+        <rect class="scan" x="40" y="40" width="2" height="440" fill="#22D3EE" opacity=".7"/></g>
+      <g class="g2" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round">
+        <path d="M260 92 V150"/><path d="M260 196 V250"/><path d="M260 296 L120 360"/><path d="M260 296 V360"/><path d="M260 296 L400 360"/><path d="M120 404 V440 M260 404 V440 M400 404 V440"/></g>
+      <g class="g3">
+        <g><rect x="205" y="58" width="110" height="36" rx="10" fill="#132038" stroke="#8EA0BD"/><text x="260" y="81" text-anchor="middle" fill="#EEF3FA" font-family="Inter" font-weight="600" font-size="13">Internet</text></g>
+        <g><rect x="200" y="150" width="120" height="46" rx="10" fill="#132038" stroke="#FB923C"/><text x="260" y="178" text-anchor="middle" fill="#EEF3FA" font-family="Inter" font-weight="600" font-size="13">Firewall</text></g>
+        <g><rect x="180" y="250" width="160" height="46" rx="10" fill="#132038" stroke="#A78BFA"/><text x="260" y="272" text-anchor="middle" fill="#EEF3FA" font-family="Inter" font-weight="600" font-size="13">Core switch</text>
+          <rect class="led" x="208" y="282" width="10" height="7" rx="1"/><rect class="led" x="222" y="282" width="10" height="7" rx="1"/><rect class="led" x="236" y="282" width="10" height="7" rx="1"/><rect class="led" x="250" y="282" width="10" height="7" rx="1"/><rect class="led" x="264" y="282" width="10" height="7" rx="1"/><rect class="led" x="278" y="282" width="10" height="7" rx="1"/></g>
+        <g><rect x="70" y="360" width="100" height="44" rx="10" fill="#132038" stroke="#22D3EE"/><text x="120" y="387" text-anchor="middle" fill="#EEF3FA" font-family="Inter" font-weight="600" font-size="13">Wi-Fi APs</text></g>
+        <g><rect x="210" y="360" width="100" height="44" rx="10" fill="#132038" stroke="#22D3EE"/><text x="260" y="387" text-anchor="middle" fill="#EEF3FA" font-family="Inter" font-weight="600" font-size="13">Office PCs</text></g>
+        <g><rect x="350" y="360" width="100" height="44" rx="10" fill="#132038" stroke="#22D3EE"/><text x="400" y="387" text-anchor="middle" fill="#EEF3FA" font-family="Inter" font-weight="600" font-size="13">CCTV</text></g>
+      </g>
+      <g class="g4"><rect x="160" y="446" width="200" height="32" rx="16" fill="rgba(52,211,153,.12)" stroke="#34D399"/><text x="260" y="467" text-anchor="middle" fill="#34D399" font-family="Inter" font-weight="600" font-size="13">All links up · monitored</text></g>
+      <circle class="pk" r="5" fill="#FACC15" style="offset-path:path('M260 92 V150 M260 196 V250 L260 296 L120 360')"/>
+      <circle class="pk" r="5" fill="#FACC15" style="offset-path:path('M260 92 L260 296 L400 360');animation-delay:1.2s"/>
+    </svg>
+  </div>
+  <div class="st">
+    <div class="stp" data-n="1"><b>01</b><h3>Assess</h3><p>We study your site, users and budget: a short call or a visit, so the design fits how you really work.</p></div>
+    <div class="stp" data-n="2"><b>02</b><h3>Design</h3><p>A right-sized network plan and a clear quote. No overspend, and room to grow.</p></div>
+    <div class="stp" data-n="3"><b>03</b><h3>Supply and set up</h3><p>Genuine products, configured, labelled and tested before handover.</p></div>
+    <div class="stp" data-n="4"><b>04</b><h3>Support</h3><p>Every link up and documented, with warranty help and support when you need it.</p></div>
   </div>
 </div></section>
 
@@ -262,6 +305,34 @@ else{let html='',i=0;const lightOn=n=>{pb[n]&&pb[n].classList.add('on')};const l
  const step=()=>{if(i>=T.length){setTimeout(()=>{html='';i=0;pb.forEach(b=>b.classList.remove('on'));step()},4000);return}
   const l=T[i];if(l[0]==='p'){let c=0;const tw=()=>{term.innerHTML=html+`<span class="pr">${esc(l[1])}</span>${esc(l[2].slice(0,c))}<span class="cur"></span>`;if(c++<l[2].length)setTimeout(tw,38);else{html+=line(l)+'\n';i++;setTimeout(step,300)}};tw()}
   else{html+=line(l)+'\n';if(i>=1&&i<=4)lightOn(lights[i-1]);term.innerHTML=html+'<span class="cur"></span>';i++;setTimeout(step,170)}};step()}
+// ---- motion ----
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// hero words
+const h1=document.querySelector('.hero h1');
+if(!RM&&h1){let i=0;const wrap=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const sp=document.createElement('span');sp.className='w';sp.style.animationDelay=(i++*90)+'ms';sp.textContent=t;f.append(sp)});c.replaceWith(f)}else if(c.nodeType===1){const sp=c;sp.classList.add('w');sp.style.animationDelay=(i++*90)+'ms'}})};wrap(h1)}
+// reveal on scroll
+const RV='section h2, section .lead, .card, .tabs, .strip .wrap, details, .acad > *, .kpi, .cta, .pill, .hero p.sub, form, .fg > div';
+const els=[...document.querySelectorAll(RV)].filter(e=>!e.closest('.sv'));
+if(!RM&&'IntersectionObserver' in window){
+  els.forEach(e=>{e.classList.add('rv');const sib=[...e.parentElement.children].filter(x=>x.matches(RV));const k=sib.indexOf(e);e.style.transitionDelay=Math.min(k,6)*80+'ms'});
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(e=>io.observe(e));
+  // re-observe product cards after filtering
+  new MutationObserver(()=>document.querySelectorAll('#prod .card:not(.rv)').forEach((c,k)=>{c.classList.add('rv');c.style.transitionDelay=k*60+'ms';io.observe(c)})).observe(document.getElementById('prod'),{childList:true});
+}
+// counters
+const cio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;cio.unobserve(en.target);const b=en.target,n=+b.dataset.c,sf=b.dataset.sfx||'';if(RM){return}const t0=performance.now();const tick=t=>{const p=Math.min(1,(t-t0)/1200),v=Math.round(n*(1-Math.pow(1-p,3)));b.textContent=v+sf;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.6});
+document.querySelectorAll('[data-c]').forEach(b=>cio.observe(b));
+// scroll-linked: progress bar + hero tilt
+const prog=document.getElementById('prog'),con=document.querySelector('.con');let tk=false;
+const onS=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?y/h:0)+')';if(con&&!RM)con.style.setProperty('--tilt',Math.max(0,1-y/380).toFixed(3));tk=false};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
+if(RM&&con)con.style.setProperty('--tilt',0);
+// sticky story
+const sv=document.getElementById('sv');const stps=[...document.querySelectorAll('.stp')];
+const sio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){stps.forEach(x=>x.classList.toggle('on',x===en.target));sv.dataset.s=en.target.dataset.n}}),{rootMargin:'-45% 0px -45% 0px'});
+stps.forEach(x=>sio.observe(x));
+if(RM){sv.dataset.s='4';stps.forEach(x=>x.classList.add('on'))}
 }
 </script>
 </body>
