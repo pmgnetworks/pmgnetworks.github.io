@@ -119,6 +119,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);fl
 .st{display:grid}
 .stp{min-height:72vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
 .stp.on{opacity:1}
+.sv .cap{display:none;padding:14px 20px 18px;border-top:1px solid var(--ln);background:rgba(7,13,26,.55)}.cap b{font:700 13px "Space Grotesk",Inter,sans-serif;color:var(--bg);background:var(--cy);border-radius:7px;padding:3px 9px}.cap h3{font-size:22px;margin:8px 0 4px}.cap p{color:var(--mut);font-size:15px;line-height:1.45;margin:0}.cap .ci{transition:opacity .35s,transform .35s}.cap.sw .ci{opacity:0;transform:translateY(8px)}
 .stp b{font:700 15px "Space Grotesk",Inter,sans-serif;color:var(--bg);background:var(--cy);border-radius:8px;padding:4px 10px;align-self:flex-start}
 .stp h3{font-size:clamp(26px,3vw,36px);margin:14px 0 10px}.stp p{color:var(--mut);font-size:18px;margin:0;max-width:44ch}
 .g1,.g2,.g3,.g4{transition:opacity .8s,transform .8s}
@@ -140,7 +141,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);fl
 @keyframes mv1{from{offset-distance:0%}to{offset-distance:100%}}
 .pk{offset-rotate:0deg;animation:mv1 2.6s linear infinite}
 .lbl{font:600 13px Inter,sans-serif;fill:#8EA0BD}
-@media(max-width:860px){.story .wrap{grid-template-columns:minmax(0,1fr)}.sv{top:calc(var(--navh,64px) + 8px);height:min(54vh,calc(100svh - var(--navh,64px) - 24px));z-index:2}.stp{min-height:60vh}}
+@media(max-width:860px){.story .wrap{grid-template-columns:minmax(0,1fr)}.sv{top:calc(var(--navh,64px) + 8px);height:calc(100svh - var(--navh,64px) - 20px);max-height:680px;z-index:2;display:flex;flex-direction:column}.sv svg{flex:1;min-height:0;height:auto}.sv .cap{display:block}.stp{min-height:85vh;opacity:0!important;pointer-events:none}.stp:last-child{min-height:100vh}}
 </style>
 <section class="band story" id="how"><div class="wrap">
   <div class="sv" id="sv" data-s="0" aria-hidden="true">
@@ -171,6 +172,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);fl
       <g class="g5"><g><rect x="42" y="436" width="48" height="48" rx="12" fill="#132038" stroke="#2A3A5A"/><use href="#i-laptop" x="52" y="446" width="28" height="28" style="color:#E2E8F0"/><text x="66" y="503" text-anchor="middle" fill="#94A3B8" font-family="Inter" font-weight="600" font-size="12">Laptop</text></g><g><rect x="110" y="436" width="48" height="48" rx="12" fill="#132038" stroke="#2A3A5A"/><use href="#i-phone" x="120" y="446" width="28" height="28" style="color:#E2E8F0"/><text x="134" y="503" text-anchor="middle" fill="#94A3B8" font-family="Inter" font-weight="600" font-size="12">Phone</text></g><g><rect x="202" y="436" width="48" height="48" rx="12" fill="#132038" stroke="#2A3A5A"/><use href="#i-pc" x="212" y="446" width="28" height="28" style="color:#E2E8F0"/><text x="226" y="503" text-anchor="middle" fill="#94A3B8" font-family="Inter" font-weight="600" font-size="12">PC</text></g><g><rect x="270" y="436" width="48" height="48" rx="12" fill="#132038" stroke="#2A3A5A"/><use href="#i-ipphone" x="280" y="446" width="28" height="28" style="color:#E2E8F0"/><text x="294" y="503" text-anchor="middle" fill="#94A3B8" font-family="Inter" font-weight="600" font-size="12">IP phone</text></g><g><rect x="362" y="436" width="48" height="48" rx="12" fill="#132038" stroke="#2A3A5A"/><use href="#i-camera" x="372" y="446" width="28" height="28" style="color:#E2E8F0"/><text x="386" y="503" text-anchor="middle" fill="#94A3B8" font-family="Inter" font-weight="600" font-size="12">Camera</text></g><g><rect x="430" y="436" width="48" height="48" rx="12" fill="#132038" stroke="#2A3A5A"/><use href="#i-camera" x="440" y="446" width="28" height="28" style="color:#E2E8F0"/><text x="454" y="503" text-anchor="middle" fill="#94A3B8" font-family="Inter" font-weight="600" font-size="12">Camera</text></g></g>
       <g class="g4"><rect x="160" y="526" width="200" height="32" rx="16" fill="rgba(52,211,153,.12)" stroke="#34D399"/><text x="260" y="547" text-anchor="middle" fill="#34D399" font-family="Inter" font-weight="600" font-size="13">All links up · monitored</text></g>
     </svg>
+    <div class="cap" id="cap"><div class="ci"><b>01</b><h3>Assess</h3><p>We study your site, users and budget.</p></div></div>
   </div>
   <div class="st">
     <div class="stp" data-n="1"><b>01</b><h3>Assess</h3><p>We study your site, users and budget: a short call or a visit, so the design fits how you really work.</p></div>
@@ -345,7 +347,8 @@ if(RM&&con)con.style.setProperty('--tilt',0);
 (function(){const n=document.querySelector('nav');const f=()=>document.documentElement.style.setProperty('--navh',n.offsetHeight+'px');f();addEventListener('resize',f);})();
 // sticky story
 const sv=document.getElementById('sv');const stps=[...document.querySelectorAll('.stp')];
-const sio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){stps.forEach(x=>x.classList.toggle('on',x===en.target));sv.dataset.s=en.target.dataset.n}}),{rootMargin:'-45% 0px -45% 0px'});
+const cap=document.getElementById('cap');function setCap(n){const st=stps.find(x=>x.dataset.n==n);if(!st||cap.dataset.n==n)return;cap.dataset.n=n;cap.classList.add('sw');setTimeout(()=>{cap.querySelector('.ci').innerHTML=st.innerHTML;cap.classList.remove('sw')},200)}
+const sio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){stps.forEach(x=>x.classList.toggle('on',x===en.target));sv.dataset.s=en.target.dataset.n;setCap(en.target.dataset.n)}}),{rootMargin:'-45% 0px -45% 0px'});
 stps.forEach(x=>sio.observe(x));
 if(RM){sv.dataset.s='4';stps.forEach(x=>x.classList.add('on'))}
 }
