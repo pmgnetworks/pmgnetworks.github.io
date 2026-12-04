@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PMG Networks</title>
+<meta name="description" content="PMG Networks: enterprise network and IT solutions in Sri Lanka. Switching, Wi-Fi, security, CCTV and cabling, plus free networking lessons and hands-on Aruba CX labs.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a sharp engineering firm that also teaches: precise, confident, calm
+   IDEA: a network operations console: live terminal, port lights, topology lines tying every section
+   PICTURE: hero console typing a real switch session beside a glowing topology of the services
+   COLOUR and TYPE: deep navy ground, cyan signal, orange host accent, green link-up; Space Grotesk + Inter, mono only inside consoles
+   LAYOUT: sticky nav, hero, brand strip, solutions, process, products, academy, AI studio, FAQ, contact, footer */
+:root{color-scheme:dark;--bg:#070D1A;--bg2:#0B1324;--pn:#0E1628;--pn2:#132038;--ln:#1C2942;--ink:#EEF3FA;--mut:#8EA0BD;--cy:#22D3EE;--sky:#38BDF8;--or:#FB923C;--gr:#34D399;--yel:#FACC15}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.01em}
+a{color:var(--sky)}
+.band{padding:clamp(56px,7vw,104px) max(5vw,16px);position:relative}
+.wrap{max-width:1200px;margin:0 auto;position:relative}
+h2{font-size:clamp(30px,3.8vw,44px);line-height:1.08;margin:0 0 14px;text-wrap:balance}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 36px;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.btn.p{background:linear-gradient(135deg,var(--cy),var(--sky));color:#04111F;box-shadow:0 8px 30px rgba(34,211,238,.25)}
+.btn.p:hover{transform:translateY(-1px);box-shadow:0 12px 36px rgba(34,211,238,.35)}
+.btn.s{border-color:var(--ln);color:var(--ink);background:rgba(255,255,255,.02)}.btn.s:hover{border-color:var(--sky)}
+:focus-visible{outline:2px solid var(--yel);outline-offset:3px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:linear-gradient(180deg,var(--pn2),var(--pn));border:1px solid var(--ln);border-radius:16px;padding:24px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(56,189,248,.5);transform:translateY(-2px)}
+.card h3{margin:10px 0 8px;font-size:19px}.card p{margin:0;color:var(--mut);font-size:15px}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25)}
+.ico svg{width:24px;height:24px;stroke:var(--cy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(142,160,189,.14) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:rgba(7,13,26,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);flex-wrap:wrap;max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none}
+.logo img{width:36px;height:36px;display:block}
+.nl{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap;align-items:center}
+.nl a{color:var(--mut);text-decoration:none;font-size:15px;font-weight:500}.nl a:hover{color:var(--ink)}
+.nl .btn{min-height:40px;padding:0 16px;color:#04111F}
+@media(max-width:820px){.nl{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:16px}.nl a{flex:none}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img src="logo-white.png" alt="" width="36" height="36">PMG Networks</a>
+  <div class="nl"><a href="#solutions">Solutions</a><a href="#products">Products</a><a href="#academy">Academy</a><a href="#ai">AI Studio</a><a href="#faq">FAQ</a><a class="btn p" href="#contact">Get a quote</a></div>
+</div></nav>
+
+<style>
+.hero{overflow:hidden;padding-top:clamp(48px,6vw,88px)}
+.hero::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:-420px;transform:translateX(-30%);background:radial-gradient(closest-side,rgba(34,211,238,.18),transparent);pointer-events:none}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ln);background:rgba(255,255,255,.03);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--mut);margin-bottom:22px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 10px var(--gr)}
+.hero h1{font-size:clamp(40px,5.6vw,66px);line-height:1.02;margin:0 0 20px;text-wrap:balance}
+.hero h1 span{background:linear-gradient(90deg,var(--cy),var(--sky) 60%,var(--or));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--mut);font-size:19px;max-width:50ch;margin:0 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.kpi{display:flex;gap:34px;flex-wrap:wrap;margin-top:38px}
+.kpi div{color:var(--mut);font-size:14px}.kpi b{display:block;color:var(--ink);font:700 28px "Space Grotesk",sans-serif}
+.con{background:#0A1222;border:1px solid var(--ln);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(34,211,238,.05);overflow:hidden}
+.cbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--ln);font-size:13px;color:var(--mut)}
+.cbar i{width:11px;height:11px;border-radius:50%;background:#26324D}.cbar i:nth-child(1){background:#F87171}.cbar i:nth-child(2){background:var(--yel)}.cbar i:nth-child(3){background:var(--gr)}
+.cbar span{margin-left:8px}
+#term{margin:0;padding:18px 20px;font:14px/1.6 "JetBrains Mono",monospace;color:#CFE3F7;min-height:300px;white-space:pre;overflow-x:auto}
+#term .pr{color:var(--cy)}#term .ok{color:var(--gr)}#term .hl{color:var(--or)}
+.cur{display:inline-block;width:8px;height:16px;background:var(--cy);vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.ports{display:flex;gap:6px;padding:0 20px 18px}.ports b{width:22px;height:14px;border-radius:3px;background:#1C2942}.ports b.on{background:var(--gr);box-shadow:0 0 8px rgba(52,211,153,.6)}
+@media(max-width:900px){.hg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero" id="top"><div class="dots"></div><div class="wrap hg">
+  <div>
+    <span class="pill"><i></i>Network and IT solutions · Sri Lanka</span>
+    <h1>Networks that <span>just work</span>.</h1>
+    <p class="sub">We design, supply and support switching, Wi-Fi, security and CCTV for offices, schools, hotels and shops. And we teach networking for free.</p>
+    <div class="cta"><a class="btn p" href="#contact">Get a free quote</a><a class="btn s" href="#academy">Learn networking free</a></div>
+    <div class="kpi"><div><b>8</b>solution areas</div><div><b>16+</b>free lessons</div><div><b>24h</b>quote reply</div></div>
+  </div>
+  <div class="con" aria-label="Example switch console session">
+    <div class="cbar"><i></i><i></i><i></i><span>core-sw01 · console</span></div>
+    <pre id="term"></pre>
+    <div class="ports" aria-hidden="true" id="ports"></div>
+  </div>
+</div></header>
+
+<style>.strip{padding:22px max(5vw,16px);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);background:var(--bg2)}
+.strip .wrap{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;justify-content:center;color:var(--mut);font-size:15px}
+.strip b{color:var(--ink);font:600 16px "Space Grotesk",sans-serif;opacity:.85}</style>
+<div class="strip"><div class="wrap"><span>Technologies we supply and support</span><b>HPE Aruba Networking</b><b>HPE Networking (Juniper)</b><b>BDCOM</b><b>and more on request</b></div></div>
+
+<section class="band" id="solutions"><div class="wrap">
+  <h2>Solutions for every layer of your network</h2>
+  <p class="lead">From the cable in the wall to the firewall at the edge, we plan it, supply it and make sure it keeps running.</p>
+  <div class="grid" id="sol"></div>
+</div></section>
+
+<style>.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{position:relative;padding:26px 22px;border:1px solid var(--ln);border-radius:16px;background:var(--pn)}
+.step::before{counter-increment:s;content:"0" counter(s);font:700 15px "Space Grotesk",Inter,sans-serif;color:var(--bg);background:var(--cy);border-radius:8px;padding:4px 9px}
+.step h3{margin:14px 0 6px;font-size:19px}.step p{margin:0;color:var(--mut);font-size:15px}
+.step:not(:last-child)::after{content:"";position:absolute;top:40px;right:-19px;width:20px;height:2px;background:linear-gradient(90deg,var(--cy),transparent)}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.step::after{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band" style="background:var(--bg2)"><div class="wrap">
+  <h2>How we work</h2>
+  <p class="lead">Clear steps, clear prices, no surprises.</p>
+  <div class="steps">
+    <div class="step"><h3>Assess</h3><p>We understand your site, users and budget. A short call or a visit.</p></div>
+    <div class="step"><h3>Design</h3><p>Right-sized design and a clear quote: no overspend, room to grow.</p></div>
+    <div class="step"><h3>Supply and set up</h3><p>Genuine products, configured, labelled and tested before handover.</p></div>
+    <div class="step"><h3>Support</h3><p>Documentation, warranty help and support when you need it.</p></div>
+  </div>
+</div></section>
+
+<style>.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{background:transparent;border:1px solid var(--ln);color:var(--mut);border-radius:99px;padding:8px 16px;min-height:40px;font:500 14px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prod .card{display:flex;flex-direction:column}.prod .card .q{margin-top:auto;padding-top:16px;font-weight:600;text-decoration:none;color:var(--cy)}
+.prod small{display:block;color:var(--or);font-weight:600;font-size:13px;margin-top:10px}</style>
+<section class="band" id="products"><div class="wrap">
+  <h2>Products</h2>
+  <p class="lead">Genuine enterprise equipment with local support. Pick a category and request a quote: we reply within 24 hours with options for your budget.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Filter products"></div>
+  <div class="grid prod" id="prod"></div>
+</div></section>
+
+<style>.acad{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}
+.big{padding:30px}.big h3{font-size:24px}
+.eps{display:grid;gap:8px;margin-top:18px}.eps a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);color:var(--ink);text-decoration:none;font-size:15px}
+.eps a:hover{border-color:var(--sky)}.eps b{flex:none;width:30px;height:30px;border-radius:8px;background:rgba(251,146,60,.12);color:var(--or);display:grid;place-items:center;font:700 13px "Space Grotesk",Inter,sans-serif}
+.mini{font:13px/1.55 "JetBrains Mono",monospace;background:#0A1222;border:1px solid var(--ln);border-radius:12px;padding:14px;margin:16px 0;color:#CFE3F7;white-space:pre-wrap}
+.mini .pr{color:var(--cy)}
+@media(max-width:860px){.acad{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band" id="academy" style="background:var(--bg2)"><div class="dots"></div><div class="wrap">
+  <h2>PMG Academy: learn networking free</h2>
+  <p class="lead">Short animated lessons that explain networks with simple street-and-house analogies, plus hands-on labs on an Aruba CX-style switch console.</p>
+  <div class="acad">
+    <div class="card big"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/></svg></div>
+      <h3>Networking Basics video series</h3><p>Watch in order on YouTube, or catch the 60-second versions on Instagram, TikTok and Facebook.</p>
+      <div class="eps" id="eps"></div>
+      <p style="margin:16px 0 0"><a class="btn s" href="https://www.youtube.com/@PMG_Networks">All lessons on YouTube</a></p></div>
+    <div style="display:grid;gap:22px">
+      <div class="card big"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg></div>
+        <h3>PMG CX Lab</h3><p>Free browser labs with tasks that check your work. Lab 18 is live: first login and basic commands.</p>
+        <div class="mini"><span class="pr">switch#</span> configure terminal
+<span class="pr">switch(config)#</span> hostname SW-LAB
+<span class="pr">SW-LAB(config)#</span> end
+<span class="pr">SW-LAB#</span> write memory
+Copying configuration: [Success]</div>
+        <a class="btn p" href="lab.html">Open the lab</a></div>
+      <div class="card big"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h12v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M8 7h6"/></svg></div>
+        <h3>Ebook: The Visual Guide</h3><p>All the basics in one illustrated ebook: 20 chapters, practice questions and a cheat sheet pack. Coming December 2026.</p>
+        <p style="margin:16px 0 0"><a class="btn s" href="#contact" data-pick="2">Get the free subnetting cheat sheet</a></p></div>
+    </div>
+  </div>
+  <p style="color:var(--mut);font-size:13px;margin-top:18px">PMG CX Lab is a practice simulator for learning. It is not an HPE product and is not affiliated with HPE.</p>
+</div></section>
+
+<section class="band" id="ai"><div class="wrap">
+  <h2>PMG AI Studio</h2>
+  <p class="lead">Practical AI assistants for small businesses. Built and proven on real shops first, then offered to you as a simple monthly service.</p>
+  <div class="grid">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></div><h3>Customer chat assistant</h3><p>Answers WhatsApp, Messenger and Instagram questions about products, prices and delivery, day and night.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Social media assistant</h3><p>Writes captions, schedules posts and sends a weekly results report.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><h3>Sales and stock dashboard</h3><p>Record sales and stock from a phone and see profit at a glance.</p></div>
+  </div>
+</div></section>
+
+<style>details{border:1px solid var(--ln);border-radius:12px;background:var(--pn);padding:0 20px;margin-bottom:10px}
+summary{cursor:pointer;padding:18px 0;font:600 17px "Space Grotesk",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--cy);font-size:22px;line-height:1}details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--mut)}</style>
+<section class="band" id="faq" style="background:var(--bg2)"><div class="wrap" style="max-width:860px">
+  <h2>Questions</h2>
+  <details><summary>Do you only sell, or also install?</summary><p>Both. We can supply only, or design, configure and hand over a working network with documentation.</p></details>
+  <details><summary>Are the products genuine with warranty?</summary><p>Yes. We supply genuine products with the manufacturer's warranty, and help you with warranty claims.</p></details>
+  <details><summary>How fast do I get a quote?</summary><p>Usually within 24 hours. Send the model numbers, or just describe your site and we will suggest the right equipment.</p></details>
+  <details><summary>Can you work with my existing network?</summary><p>Yes. We can add to, fix or upgrade an existing setup, including mixed brands.</p></details>
+  <details><summary>Are the lessons and labs really free?</summary><p>Yes. All video lessons and the PMG CX Lab are free. The ebook and advanced lab packs are optional paid extras.</p></details>
+</div></section>
+
+<style>.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px}
+@media(max-width:860px){.ct{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:14px;background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:26px}
+label{font-size:14px;font-weight:600;color:var(--mut);display:block;margin-bottom:6px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:10px;color:var(--ink);padding:12px 14px;font:16px Inter,sans-serif}
+input:focus,select:focus,textarea:focus{border-color:var(--cy);outline:none}
+textarea{min-height:120px;resize:vertical}
+.mail{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 26px}.mail code{font:600 16px "JetBrains Mono",monospace;background:var(--pn2);border:1px solid var(--ln);padding:10px 14px;border-radius:10px}
+#msg{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--ln);border-radius:10px;padding:14px;font-size:14px}</style>
+<section class="band" id="contact"><div class="dots"></div><div class="wrap ct">
+  <div>
+    <h2>Let's build your network</h2>
+    <p class="lead">Tell us what you need. A quote, a site check, a lab, or the free cheat sheet. We reply by email within 24 hours.</p>
+    <div class="mail"><code>info@pmgnetworks.com</code><button class="btn s" type="button" id="cpe">Copy</button></div>
+    <div class="cta" id="soc"></div>
+  </div>
+  <form id="qf">
+    <div><label for="t">I need</label><select id="t"><option>A quote for products</option><option>A network design and setup</option><option>The free subnetting cheat sheet</option><option>An AI assistant for my business</option><option>Something else</option></select></div>
+    <div><label for="n">Name or company</label><input id="n" autocomplete="organization"></div>
+    <div><label for="m">Details</label><textarea id="m" placeholder="e.g. 3 x 24-port PoE switches and 6 Wi-Fi access points for a 2-floor office in Colombo"></textarea></div>
+    <button class="btn p" type="submit">Prepare my request</button>
+    <div id="msg" hidden></div>
+  </form>
+</div></section>
+
+<style>footer{border-top:1px solid var(--ln);background:var(--bg2);padding:44px max(5vw,16px) 30px}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+footer h4{margin:0 0 10px;font:600 15px "Space Grotesk",sans-serif}footer a{display:block;color:var(--mut);text-decoration:none;font-size:14px;padding:3px 0}footer a:hover{color:var(--ink)}
+.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:13px;margin-top:34px;padding-top:20px;border-top:1px solid var(--ln)}
+@media(max-width:760px){.fg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}</style>
+<footer><div class="wrap">
+  <div class="fg">
+    <div><a class="logo" href="#top" style="padding:0;margin-bottom:10px"><img src="logo-white.png" alt="" width="36" height="36">PMG Networks</a><p style="color:var(--mut);font-size:14px;margin:0;max-width:34ch">Network and IT solutions, free networking lessons and hands-on labs.</p></div>
+    <div><h4>Solutions</h4><a href="#solutions">Switching</a><a href="#solutions">Wi-Fi</a><a href="#solutions">Security</a><a href="#solutions">CCTV</a></div>
+    <div><h4>Academy</h4><a href="https://www.youtube.com/@PMG_Networks">Video lessons</a><a href="lab.html">PMG CX Lab</a><a href="#academy">Ebook</a></div>
+    <div><h4>Company</h4><a href="#ai">AI Studio</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+  </div>
+  <div class="legal"><span>© 2026 PMG Networks. All rights reserved.</span><span>Product names and trademarks belong to their owners.</span></div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const I={sw:'<rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6 12h.01M9 12h.01M12 12h.01M15 12h.01"/>',wifi:'<path d="M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01M2 9a15 15 0 0120 0"/>',rt:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>',fw:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',cb:'<path d="M4 4v6a4 4 0 004 4h8a4 4 0 014 4v2M4 4h4M18 20h4"/>',cc:'<path d="M3 7h12l4 3v4l-4 3H3z"/><path d="M19 10l2-1v6l-2-1"/>',up:'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M13 7l-3 5h4l-3 5"/>',it:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>'};
+const ic=k=>`<div class="ico"><svg viewBox="0 0 24 24">${I[k]}</svg></div>`;
+const SOL=[["sw","Switching","Managed access and core switches, PoE for cameras and Wi-Fi, 1G to 100G uplinks."],["wifi","Wi-Fi","Office, hotel and warehouse Wi-Fi with site surveys and coverage heatmaps."],["fw","Security","Firewalls, network access control and safe guest Wi-Fi with portals."],["rt","Routing and SD-WAN","Branch connectivity, SD-WAN and internet failover that keeps you online."],["cc","CCTV and access control","IP cameras, recorders, door access and video intercom on one network."],["cb","Cabling and power","Structured cabling, fibre, racks and UPS sized for your equipment."]];
+$('#sol').innerHTML=SOL.map(s=>`<div class="card">${ic(s[0])}<h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+const PR=[["Switching","sw","Access switches","8 to 48 ports, PoE and PoE+, managed L2 and L3."],["Switching","sw","Core and aggregation switches","10G, 25G and 100G uplinks, stacking and redundancy."],["Wi-Fi","wifi","Indoor access points","Wi-Fi 6, 6E and 7 for offices, schools and hotels."],["Wi-Fi","wifi","Outdoor access points","Weather-rated APs for campuses, yards and car parks."],["Security","fw","Firewalls","Next-generation firewalls for small to large sites."],["Security","fw","Network access control","Who and what joins your network, with guest access."],["Routing","rt","Routers and SD-WAN","Branch routers, SD-WAN edges and 4G or 5G failover."],["CCTV","cc","IP cameras and recorders","Dome, bullet and PTZ cameras with NVRs and storage."],["Cabling and power","cb","Cabling, racks and fibre","Cat6, fibre, patch panels, racks and accessories."],["Cabling and power","up","UPS systems","Line-interactive and online UPS for network and servers."],["Accessories","it","Transceivers and spares","SFP and SFP+ modules, cables, adapters and power supplies."]];
+const cats=['All',...new Set(PR.map(p=>p[0]))];let cur='All';
+function rp(){$('#tabs').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}">${c}</button>`).join('');$('#prod').innerHTML=PR.filter(p=>cur==='All'||p[0]===cur).map(p=>`<div class="card">${ic(p[1])}<h3>${p[2]}</h3><p>${p[3]}</p><small>Price on request</small><a class="q" href="#contact" data-q="${p[2]}">Request a quote →</a></div>`).join('')}
+rp();$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.textContent;rp()}});
+$('#prod').addEventListener('click',e=>{const a=e.target.closest('a[data-q]');if(a){$('#t').selectedIndex=0;$('#m').value='Quote request: '+a.dataset.q+'\nQuantity: \nLocation: \n'}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-pick]');if(a)$('#t').selectedIndex=+a.dataset.pick});
+const EPS=[["1","What is a VLAN?","vljKaceetuI"],["4","What is DHCP?","7BbexvZ-m6c"],["7","Subnetting Made Easy","oZ8TGYHL1qU"],["8","What is NAT?","anODDYbM8n4"],["14","IPv4 vs IPv6","oBcbW2yeYBM"],["16","What is a Default Gateway?","o8gx-dgpU1c"]];
+$('#eps').innerHTML=EPS.map(e=>`<a href="https://youtu.be/${e[2]}"><b>${e[0]}</b>${e[1]}</a>`).join('');
+const SOC=[["YouTube","https://www.youtube.com/@PMG_Networks"],["Instagram","https://www.instagram.com/pmg_networks"],["TikTok","https://www.tiktok.com/@pmg_networks"],["Facebook","https://www.facebook.com/580912978437674"],["LinkedIn","https://www.linkedin.com/company/pmg-networks"]];
+$('#soc').innerHTML=SOC.map(s=>`<a class="btn s" href="${s[1]}">${s[0]}</a>`).join('');
+const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){return false}};
+$('#cpe').addEventListener('click',async e=>{e.target.textContent=(await copy('info@pmgnetworks.com'))?'Copied':'Select to copy'});
+$('#qf').addEventListener('submit',async e=>{e.preventDefault();const m=`To: info@pmgnetworks.com\nSubject: ${$('#t').value}\n\nFrom: ${$('#n').value||'(your name or company)'}\n\n${$('#m').value}`;const o=$('#msg');o.hidden=false;o.textContent=m+'\n\n'+((await copy(m))?'Copied. Paste it into an email to info@pmgnetworks.com.':'Copy this text and email it to info@pmgnetworks.com.')});
+// ports
+$('#ports').innerHTML=[...Array(12)].map(()=>'<b></b>').join('');const pb=[...document.querySelectorAll('#ports b')];
+// terminal
+const T=[["p","core-sw01# ","show interface brief | include up"],["o","1/1/1   10   access  1GbT   yes  up   1000"],["o","1/1/2   10   access  1GbT   yes  up   1000"],["o","1/1/5   20   access  1GbT   yes  up   1000"],["o","1/1/49  --   trunk   10G    yes  up   10000"],["p","core-sw01# ","ping 8.8.8.8"],["o","64 bytes from 8.8.8.8: icmp_seq=1 ttl=117 time=4.2 ms"],["k","--- 0% packet loss ---"],["p","core-sw01# ","write memory"],["k","Copying configuration: [Success]"]];
+const term=$('#term');const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function line(l){return l[0]==='p'?`<span class="pr">${esc(l[1])}</span>${esc(l[2])}`:l[0]==='k'?`<span class="ok">${esc(l[1])}</span>`:esc(l[1])}
+if(still){term.innerHTML=T.map(line).join('\n');pb.forEach((b,i)=>b.classList.toggle('on',[0,1,4,11].includes(i)))}
+else{let html='',i=0;const lightOn=n=>{pb[n]&&pb[n].classList.add('on')};const lights=[0,1,4,11];
+ const step=()=>{if(i>=T.length){setTimeout(()=>{html='';i=0;pb.forEach(b=>b.classList.remove('on'));step()},4000);return}
+  const l=T[i];if(l[0]==='p'){let c=0;const tw=()=>{term.innerHTML=html+`<span class="pr">${esc(l[1])}</span>${esc(l[2].slice(0,c))}<span class="cur"></span>`;if(c++<l[2].length)setTimeout(tw,38);else{html+=line(l)+'\n';i++;setTimeout(step,300)}};tw()}
+  else{html+=line(l)+'\n';if(i>=1&&i<=4)lightOn(lights[i-1]);term.innerHTML=html+'<span class="cur"></span>';i++;setTimeout(step,170)}};step()}
+}
+</script>
+</body>
+</html>

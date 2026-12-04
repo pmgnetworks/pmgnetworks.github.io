@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PMG CX Lab 18</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly lab bench, calm and exact
+   IDEA: a switch console on a workbench, with the lab sheet clipped beside it
+   PICTURE: the live terminal itself, large, plus a small topology with live port lights
+   COLOUR and TYPE: PMG navy ground, sky blue, green ok, yellow highlight; Inter + JetBrains Mono for the console
+   LAYOUT: title bar, terminal left (wide), topology + task sheet right; stacks under 900px */
+:root{color-scheme:dark;--bg:#0B1220;--panel:#1A243C;--line:#2A3757;--ink:#F1F5F9;--mut:#94A3B8;--blue:#38BDF8;--orange:#FB923C;--green:#34D399;--red:#F87171;--yel:#FACC15;--purple:#A78BFA;--term:#060B16}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;padding:22px max(4vw,16px) 14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#0B1220;font-weight:800;font-size:20px}
+.top h1{margin:0;font-size:clamp(22px,3vw,32px);line-height:1.1;font-weight:800;text-wrap:balance}
+.top p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.pill{font-size:13px;color:var(--bg);background:var(--blue);padding:4px 12px;border-radius:99px;font-weight:600}
+</style>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">M</div>
+    <div>
+      <h1>Lab 18 · First login and basic commands</h1>
+      <p>PMG CX Lab — practise Aruba CX-style switch commands in your browser</p>
+    </div>
+  </div>
+  <span class="pill" id="score">0 / 6 tasks</span>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;padding:20px max(4vw,16px) 28px;max-width:1400px;margin:0 auto}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.term{background:#333;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;height:min(70vh,640px);min-height:420px;overflow:hidden}
+.tbar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dot.on{background:var(--green)}
+#out{flex:1;overflow-y:auto;padding:14px 16px 4px;font:15px/1.45 "JetBrains Mono",ui-monospace,monospace;color:#FFC20E;white-space:pre;overflow-x:auto}
+#out div{color:#FFC20E}
+.inrow{display:flex;align-items:center;gap:8px;padding:0 16px 12px;font:15px "JetBrains Mono",ui-monospace,monospace}
+#pr{color:#FFC20E;white-space:nowrap}
+#cmd{flex:1;background:transparent;border:0;color:#FFC20E;caret-color:#34D399;font:16px "JetBrains Mono",ui-monospace,monospace;padding:6px 0;outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 14px;background:var(--term);border-top:1px solid var(--line)}
+.tipbar{min-height:44px;margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--mut);font-size:14px;white-space:pre-line}
+.tipbar.ok{color:var(--green);border-color:var(--green)}.tipbar.warn{color:var(--yel);border-color:var(--yel)}
+.chips button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:40px;font:13px "JetBrains Mono",ui-monospace,monospace}
+.chips button:hover{border-color:var(--blue)}
+</style>
+<main class="wrap">
+  <div><section class="term" aria-label="Switch console">
+    <div class="tbar"><span class="dot on"></span>Console · SW1 · 9600 baud <span style="margin-left:auto" id="mode">not logged in</span></div>
+    <div id="out" role="log" aria-live="polite"></div>
+    <div class="inrow"><span id="pr">switch login:</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command"></div>
+    <div class="chips" id="chips"></div>
+  </section>
+  <div class="tipbar" id="tip" aria-live="polite">Log in with username admin. On a brand-new switch the password is blank: just press Enter.</div></div>
+
+<style>
+.side{display:flex;flex-direction:column;gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h2{margin:0 0 10px;font-size:18px}
+.topo svg{width:100%;height:auto;display:block}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tasks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:800;color:var(--bg)}
+.done .tick{background:var(--green);border-color:var(--green)}
+.tasks b{display:block;font-weight:600}
+.tasks small{color:var(--mut);font-size:13px}
+.hint{background:none;border:0;color:var(--blue);padding:0;font-size:13px;text-decoration:underline}
+.q{display:flex;gap:8px;margin-top:6px}
+.q input{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 10px;font:16px "JetBrains Mono",monospace}
+.q button{background:var(--blue);color:var(--bg);border:0;border-radius:8px;padding:8px 14px;font-weight:600}
+.win{display:none;border-color:var(--green)}.win.show{display:block}
+.foot{color:var(--mut);font-size:13px;padding:0 max(4vw,16px) 28px;max-width:1400px;margin:0 auto}
+.reset{background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:8px 12px}
+</style>
+  <aside class="side">
+    <div class="card topo">
+      <h2>Topology</h2>
+      <svg viewBox="0 0 360 150" role="img" aria-label="SW1 switch, all ports shut down">
+        <rect x="10" y="20" width="220" height="70" rx="10" fill="#0B1220" stroke="#38BDF8" stroke-width="2"/>
+        <text id="hn" x="22" y="42" fill="#F1F5F9" font-family="Inter" font-weight="800" font-size="14">switch</text>
+        <text x="22" y="58" fill="#94A3B8" font-family="Inter" font-size="10">AOS-CX Virtual · 52 ports</text>
+        <g id="ports"></g>
+        <text x="22" y="120" fill="#94A3B8" font-family="Inter" font-size="11">Lab 18: one switch, console only.</text>
+        <text x="22" y="138" fill="#94A3B8" font-family="Inter" font-size="11">Grey ports = shut down. PCs come in Lab 19.</text>
+      </svg>
+    </div>
+    <div class="card">
+      <h2>Your tasks</h2>
+      <ol class="tasks" id="tasks"></ol>
+    </div>
+    <div class="card win" id="win">
+      <h2>🎉 Lab 18 complete</h2>
+      <p style="margin:0">You logged in, changed modes, named the switch and saved it. Remember <b style="color:var(--yel)">Look → Change → Lock</b>. Next: Lab 19, VLANs and access ports.</p>
+    </div>
+    <button class="reset" id="reset">Reset lab</button>
+  </aside>
+</main>
+<p class="foot">PMG CX Lab is a practice simulator made by PMG Networks for learning. It imitates selected AOS-CX-style commands with simplified output. It is not an HPE product and is not affiliated with or endorsed by HPE. Watch the Lab 18 video on the PMG Networks YouTube channel.</p>
+
+<script>
+{
+const $=s=>document.querySelector(s), out=$('#out'), inp=$('#cmd'), pr=$('#pr');
+const TASKS=[
+ {id:'login',t:'Log in as admin and set a password',d:'Username admin, password is blank on a new switch. Then set a new one.',h:'Type admin, press Enter, press Enter again for the blank password.'},
+ {id:'conf',t:'Enter configuration mode',d:'Change from manager mode (#) to config mode ((config)#).',h:'configure terminal  (short: conf t)'},
+ {id:'host',t:'Rename the switch to SW-LAB',d:'Watch the prompt change.',h:'hostname SW-LAB'},
+ {id:'brief',t:'Check the ports',d:'Run the command that lists all ports. Why are ports 1/1/1-1/1/10 down?',h:'show interface brief  (short: sh int br). Read the Reason column.',q:true},
+ {id:'save',t:'Save your work',d:'Lock the change so it survives a reboot.',h:'end, then write memory'},
+ {id:'reload',t:'Reboot and check the name stayed',d:'Restart the switch, log in again and look at the prompt.',h:'reload, answer y, then log in again'}];
+const DEF={done:{},saved:{host:'switch'},pw:''};
+let st; try{st=JSON.parse(localStorage.getItem('pmgcx18'))||structuredClone(DEF)}catch(e){st=structuredClone(DEF)}
+const save=()=>{try{localStorage.setItem('pmgcx18',JSON.stringify(st))}catch(e){}};
+let stage='login', mode='exec', host=st.saved.host, user='', tmp='', hist=[], hi=0, pend=null, sawBrief=false;
+
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function tip(m,k=''){const t=$('#tip');t.textContent=m;t.className='tipbar '+k}
+function p(txt,cls='o'){const d=document.createElement('div');d.className=cls;d.textContent=txt;out.appendChild(d);out.scrollTop=out.scrollHeight}
+function prompt(){
+  if(stage==='login'){pr.textContent=host+' login:';inp.type='text'}
+  else if(['pw','new','conf'].includes(stage)){pr.textContent={pw:'Password:',new:'Enter new password:',conf:'Confirm new password:'}[stage];inp.type='password'}
+  else if(stage==='boot'){pr.textContent='';inp.type='text'}
+  else if(pend){pr.textContent=pend.q.split('\n').pop();inp.type='text'}
+  else{pr.textContent=host+(mode==='config'?'(config)#':mode==='oper'?'>':'#');inp.type='text'}
+  $('#mode').textContent=stage!=='cli'?'not logged in':mode==='config'?'config mode':mode==='oper'?'operator mode (>)':'manager mode (#)';
+  $('#hn').textContent=host;
+}
+function done(id){if(st.done[id])return;st.done[id]=1;save();tip('✔ Task complete: '+TASKS.find(t=>t.id===id).t,'ok');render()}
+
+function render(){
+  $('#tasks').innerHTML=TASKS.map((t,i)=>`<li class="${st.done[t.id]?'done':''}"><span class="tick">${st.done[t.id]?'✓':i+1}</span><div><b>${t.t}</b><small>${t.d}</small><br><button class="hint" data-h="${i}">Show hint</button><span class="hh" id="h${i}" hidden> <small style="color:var(--yel)">${esc(t.h)}</small></span>${t.q&&!st.done[t.id]?`<form class="q" data-q="1"><select id="ans" aria-label="Why are the ports down?" style="flex:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 10px;font:15px Inter,sans-serif"><option value="">Choose an answer</option><option value="cable">No cable is plugged in</option><option value="admin">They are shut down by default (Administratively down)</option><option value="broken">The switch is broken</option></select><button>Check</button></form><small id="qm"></small>`:''}</div></li>`).join('');
+  const n=Object.keys(st.done).length;$('#score').textContent=n+' / 6 tasks';
+  $('#win').classList.toggle('show',n===6);
+  $('#ports').innerHTML=[...Array(8)].map((_,i)=>`<rect x="${24+i*25}" y="68" width="18" height="14" rx="2" fill="#2A3757"/>`).join('');
+}
+
+// ---- outputs ----
+const ports=[...Array(52)].map((_,i)=>`1/1/${i+1}`);
+const OUT={
+ version:()=>`-----------------------------------------------------------------------------
+AOS-CX
+(c) Copyright Hewlett Packard Enterprise Development LP
+-----------------------------------------------------------------------------
+Version      : Virtual.10.18.1002
+Build Date   :
+Build ID     : AOS-CX:Virtual.10.18.1002 (PMG lab simulation)
+Hot Patches  :
+Active Image :
+
+Service OS Version :
+BIOS Version       :`,
+ system:()=>`Hostname           : ${host}
+System Description : AOS-CX Virtual switch (PMG lab simulation)
+System Contact     :
+System Location    :
+Vendor             : PMG Networks Lab
+Product Name       : PMG CX Practice Switch
+Base MAC Address   : 00:50:56:aa:18:00
+Up Time            : 0 days, 0 hours, ${Math.max(1,Math.round(performance.now()/60000))} minutes`,
+ brief:()=>{sawBrief=true;return `--------------------------------------------------------------------------------------------------------
+Port           Native  Mode   Type           Enabled Status  Reason                  Speed   Description
+               VLAN                                                                  (Mb/s)
+--------------------------------------------------------------------------------------------------------
+`+ports.map((x,i)=>`${x.padEnd(15)}${'--'.padEnd(8)}${'routed'.padEnd(7)}${'--'.padEnd(15)}${'no'.padEnd(8)}${'down'.padEnd(8)}${(i<10?'Administratively down':'No XCVR installed').padEnd(24)}${'--'.padEnd(8)}--`).join('\n')},
+ vlan:()=>`--------------------------------------------------------------------------------
+VLAN  Name            Status  Reason   Type      Interfaces
+--------------------------------------------------------------------------------
+1     DEFAULT_VLAN_1  up      ok       default`,
+ run:(h=host)=>`Current configuration:
+!
+!Version AOS-CX Virtual.10.18.1002
+!export-password: default
+hostname ${h}
+user admin group administrators password ciphertext ********
+!
+ssh server vrf mgmt
+vlan 1
+interface mgmt
+    no shutdown
+    ip dhcp
+!
+(simplified lab view)`
+};
+
+// ---- command tree ----
+const SHOW={version:OUT.version,system:OUT.system,interface:{brief:OUT.brief},vlan:OUT.vlan,'running-config':()=>OUT.run(),'startup-config':()=>OUT.run(st.saved.host)};
+const HELP={configure:'Enter configuration mode',show:'Show running system information',write:'Write running configuration to memory',copy:'Copy a configuration',reload:'Reboot the switch',exit:'Exit current mode',end:'Return to view mode',hostname:'Set the switch name',no:'Negate a command',terminal:'Configure from the terminal',memory:'Write to startup configuration',version:'Show software version',system:'Show system information',interface:'Show interface information',brief:'Show a summary of all ports',vlan:'Show VLAN information','running-config':'Show the current (unsaved) configuration','startup-config':'Show the saved configuration','running-config ':'','startup-config ':'',clear:'Clear the screen (lab helper)',enable:'Go to manager mode (#)',disable:'Go to operator mode (>)'};
+function writeMem(){st.saved.host=host;save();p('Copying configuration: [Success]','s');if(host==='SW-LAB')done('save')}
+function tree(){
+  const t={show:SHOW,write:{memory:writeMem},copy:{'running-config':{'startup-config':writeMem}},clear:()=>{out.innerHTML=''},exit:()=>{if(mode==='config'){mode='exec'}else{stage='login';p('\nLogged out.')}},end:()=>{mode='exec'}};
+  if(mode==='oper'){return {show:{version:OUT.version,system:OUT.system,interface:{brief:OUT.brief},vlan:OUT.vlan},enable:()=>{mode='exec'},exit:()=>{stage='login';p('\nLogged out.')},clear:t.clear}}
+  if(mode==='exec'){t.enable=()=>{};t.disable=()=>{mode='oper'};t.configure={terminal:()=>{mode='config';done('conf')}};t.reload=()=>{pend={q:'This will reboot the entire switch and render it unavailable\nuntil the process is complete.\nContinue (y/n)?',f:a=>{if(/^y/i.test(a))boot();}}}}
+  else{t.hostname={$arg:a=>{if(!/^[A-Za-z][\w-]{0,31}$/.test(a))return p('Invalid hostname: use letters, digits, - and _ (start with a letter).','e');host=a;if(a==='SW-LAB')done('host')}};t.no={hostname:()=>{host='switch'}}}
+  return t;
+}
+function match(node,tok){const k=Object.keys(node).filter(x=>!x.startsWith('$'));const ex=k.find(x=>x===tok.toLowerCase());if(ex)return[ex];return k.filter(x=>x.startsWith(tok.toLowerCase()))}
+function run(line){
+  const help=line.endsWith('?');const toks=line.replace(/\?$/,'').trim().split(/\s+/).filter(Boolean);
+  let node=tree(),path=[];
+  for(let i=0;i<toks.length;i++){
+    if(typeof node==='function')return p('Invalid input: '+toks[i],'e');
+    if(node.$arg){if(help)break;return node.$arg(toks.slice(i).join(' '))}
+    const m=match(node,toks[i]);
+    if(m.length!==1&&i===0&&!help&&mode==='oper'){tip('Tip: you are in operator mode (>). Type enable first.','warn');return p('Invalid input: '+toks[0],'e')}
+    if(m.length!==1&&i===0&&!help){const om=mode==='config'?'exec':'config',sv=mode;mode=om;const m2=match(tree(),toks[0]);mode=sv;
+      if(m2.length===1){tip('Tip: "'+m2[0]+'" works in '+(om==='exec'?'manager mode (#). Type end first, then try again.':'config mode. Type configure terminal first.'),'warn');return p('Invalid input: '+toks[0],'e')}}
+    if(m.length!==1){if(help&&i===toks.length-1&&!line.endsWith(' ?')){return p(m.length?m.join('  '):'Invalid input: '+toks[i],m.length?'h':'e')}return p(m.length?'Ambiguous command: '+toks[i]:'Invalid input: '+toks[i],'e')}
+    path.push(m[0]);node=node[m[0]];
+  }
+  if(help){if(typeof node==='function')return p('  <cr>','h');if(node.$arg)return p('  WORD  New name for the switch (e.g. SW-LAB)','h');return p(Object.keys(node).map(k=>'  '+k.padEnd(18)+(HELP[k]||'')).join('\n'),'h')}
+  if(!toks.length)return;
+  if(typeof node==='function'){const r=node();if(typeof r==='string')p(r)}
+  else if(node.$arg)p('Command incomplete.','e');
+  else p('Command incomplete. Type ? to see options.','e');
+}
+function boot(){p('The system is going down for reboot.\n');mode='exec';host=st.saved.host;stage='boot';prompt();setTimeout(()=>{p(BOOT);if(st.saved.host!=='SW-LAB')tip('The switch rebooted. Anything you did not save with write memory is gone.','warn');stage='login';reloaded=true;prompt()},1200)}
+let reloaded=false,fails=0;
+
+function enter(v){
+  if(stage==='boot')return;
+  if(pend){const f=pend.f;p(pend.q+' '+v,'c');pend=null;f(v);prompt();return}
+  if(stage==='login'){p(host+' login: '+v,'c');user=v.trim();stage='pw';return prompt()}
+  if(stage==='pw'){p('Password:','c');
+    if(user!=='admin'||v!==st.pw){fails++;p('Login incorrect','e');
+      if(user!=='admin')tip('Tip: the username is admin (all small letters).','warn');
+      else if(!st.pw)tip('Tip: this is a brand-new switch, so the admin password is BLANK.\nType admin, then at Password just press Enter without typing anything.','warn');
+      else if(fails>=2)tip('Tip: use the password you set in this lab. Forgot it? Click "Reset lab" below the tasks.','warn');
+      stage='login';return prompt()}
+    fails=0;
+    if(!st.pw){p("\nPlease configure the 'admin' user account password.",'h');stage='new';return prompt()}
+    return loggedIn()}
+  if(stage==='new'){p('Enter new password:','c');if(v.length<4){tip('Use at least 4 characters for the lab password.','warn');return prompt()}tmp=v;stage='conf';return prompt()}
+  if(stage==='conf'){p('Confirm new password:','c');if(v!==tmp){p('Passwords do not match. Try again.','e');stage='new';return prompt()}st.pw=v;save();return loggedIn()}
+  p(pr.textContent+' '+v,'c');if(v.trim()){hist.push(v);hi=hist.length}run(v);prompt();
+}
+function loggedIn(){stage='cli';mode='exec';tip('Logged in. Type ? to see commands, Tab to complete a word.');done('login');if(reloaded&&host==='SW-LAB'&&st.done.save)done('reload');prompt()}
+
+inp.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();const v=inp.value;inp.value='';enter(v)}
+  else if(e.key==='Tab'&&stage==='cli'&&!pend){e.preventDefault();complete()}
+  else if(e.key==='?'&&stage==='cli'&&!pend){e.preventDefault();p(pr.textContent+' '+inp.value+'?','c');run(inp.value+'?')}
+  else if(e.key==='ArrowUp'&&hist.length){e.preventDefault();hi=Math.max(0,hi-1);inp.value=hist[hi]}
+  else if(e.key==='ArrowDown'&&hist.length){e.preventDefault();hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||''}
+});
+function complete(){const parts=inp.value.split(' ');let node=tree();for(let i=0;i<parts.length-1;i++){if(!parts[i])continue;const m=match(node,parts[i]);if(m.length!==1||typeof node[m[0]]!=='object')return;node=node[m[0]]}const last=parts.pop();const m=match(node,last);if(m.length===1){parts.push(m[0]);inp.value=parts.join(' ')+' '}else if(m.length>1)p(m.join('  '),'h')}
+
+const CH=['?','configure terminal','show interface brief','show running-config','end','write memory','reload'];
+$('#chips').innerHTML=CH.map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')+'<button type="button" data-tab="1">Tab ⇥</button>';
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tab){complete()}else if(b.dataset.c==='?'){inp.value+='?';const v=inp.value;inp.value='';p(pr.textContent+' '+v,'c');if(stage==='cli')run(v);}else{inp.value=b.dataset.c}inp.focus()});
+$('#tasks').addEventListener('click',e=>{const b=e.target.closest('.hint');if(b){const h=$('#h'+b.dataset.h);h.hidden=!h.hidden}});
+$('#tasks').addEventListener('submit',e=>{e.preventDefault();const a=$('#ans').value.trim();if(!sawBrief){$('#qm').textContent='First run show interface brief in the console.';return}if(a==='admin'){done('brief')}else{$('#qm').textContent='Not quite. Look at the Reason column for 1/1/1.'}});
+$('#reset').addEventListener('click',()=>{st=structuredClone(DEF);save();host='switch';stage='login';mode='exec';pend=null;reloaded=false;sawBrief=false;out.innerHTML='';intro();render();prompt();tip('Lab reset. Log in with username admin and a blank password.')});
+document.querySelector('.term').addEventListener('click',e=>{if(!e.target.closest('button'))inp.focus()});
+
+const BOOT='Loading AOS-CX... ok\n\n AOS-CX Virtual Platform (PMG practice simulation)\n For training only. Not an HPE product.\n\n';
+function intro(){p(BOOT)}
+intro();render();prompt();
+}
+</script>
+</body>
+</html>
