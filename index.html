@@ -114,7 +114,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);fl
 
 <style>
 .story .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px}
-.sv{position:sticky;top:90px;height:min(78vh,560px);align-self:start;background:linear-gradient(180deg,var(--pn2),var(--pn));border:1px solid var(--ln);border-radius:20px;overflow:hidden}
+.sv{position:sticky;top:calc(var(--navh,72px) + 18px);height:min(78vh,560px);align-self:start;background:linear-gradient(180deg,var(--pn2),var(--pn));border:1px solid var(--ln);border-radius:20px;overflow:hidden}
 .sv svg{width:100%;height:100%;display:block}
 .st{display:grid}
 .stp{min-height:72vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
@@ -135,7 +135,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);fl
 @keyframes mv1{from{offset-distance:0%}to{offset-distance:100%}}
 .pk{offset-rotate:0deg;animation:mv1 2.6s linear infinite}
 .lbl{font:600 13px Inter,sans-serif;fill:#8EA0BD}
-@media(max-width:860px){.story .wrap{grid-template-columns:minmax(0,1fr)}.sv{top:64px;height:44vh;z-index:2}.stp{min-height:60vh}}
+@media(max-width:860px){.story .wrap{grid-template-columns:minmax(0,1fr)}.sv{top:calc(var(--navh,64px) + 8px);height:min(46vh,calc(100svh - var(--navh,64px) - 24px));z-index:2}.stp{min-height:60vh}}
 </style>
 <section class="band story" id="how"><div class="wrap">
   <div class="sv" id="sv" data-s="0" aria-hidden="true">
@@ -328,6 +328,7 @@ const prog=document.getElementById('prog'),con=document.querySelector('.con');le
 const onS=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?y/h:0)+')';if(con&&!RM)con.style.setProperty('--tilt',Math.max(0,1-y/380).toFixed(3));tk=false};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
 if(RM&&con)con.style.setProperty('--tilt',0);
+(function(){const n=document.querySelector('nav');const f=()=>document.documentElement.style.setProperty('--navh',n.offsetHeight+'px');f();addEventListener('resize',f);})();
 // sticky story
 const sv=document.getElementById('sv');const stps=[...document.querySelectorAll('.stp')];
 const sio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){stps.forEach(x=>x.classList.toggle('on',x===en.target));sv.dataset.s=en.target.dataset.n}}),{rootMargin:'-45% 0px -45% 0px'});
