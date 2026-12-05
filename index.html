@@ -143,6 +143,39 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);fl
 .lbl{font:600 13px Inter,sans-serif;fill:#8EA0BD}
 @media(max-width:860px){.story .wrap{grid-template-columns:minmax(0,1fr)}.sv{top:calc(var(--navh,64px) + 8px);height:calc(100svh - var(--navh,64px) - 20px);max-height:680px;z-index:2;display:flex;flex-direction:column}.sv svg{flex:1;min-height:0;height:auto}.sv .cap{display:block}.stp{min-height:85vh;opacity:0!important;pointer-events:none}.stp:last-child{min-height:100vh}}
 </style>
+<style>
+#wifi3d{position:relative;height:340vh;background:#fff;color:#1d1d1f}
+#wifi3d .stg{position:sticky;top:var(--navh,64px);height:calc(100svh - var(--navh,64px));overflow:hidden;display:flex;align-items:center;justify-content:center}
+#wifi3d .tt{position:absolute;top:7vh;left:0;right:0;text-align:center;padding:0 20px}
+#wifi3d .tt small{display:block;color:#0071e3;font:600 15px Inter,sans-serif;margin-bottom:6px;letter-spacing:.02em}
+#wifi3d h2{font:700 clamp(34px,6vw,60px)/1.05 Inter,sans-serif;letter-spacing:-.02em;margin:0;color:#1d1d1f}
+#wifi3d .tt p{font-size:clamp(17px,2vw,22px);color:#6e6e73;margin:10px 0 0}
+#wifi3d .sc{perspective:1400px;width:min(44vh,70vw);height:min(44vh,70vw);position:relative;margin-top:8vh}
+#wifi3d .cd{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+#wifi3d .fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+
+#wifi3d .cd>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#wifi3d .fc{filter:none}
+#wifi3d .sh{position:absolute;left:15%;right:15%;bottom:-6%;height:8%;border-radius:50%;background:radial-gradient(rgba(0,0,0,.25),transparent 70%);filter:blur(6px)}
+#wifi3d .en{position:absolute;bottom:7vh;left:0;right:0;text-align:center;opacity:0;transition:opacity .4s;padding:0 20px}
+#wifi3d .en h3{font:700 clamp(24px,4vw,40px) Inter,sans-serif;margin:0 0 16px;color:#1d1d1f}
+#wifi3d .pb{display:inline-block;padding:12px 24px;border-radius:980px;background:#0071e3;color:#fff;font:600 16px Inter,sans-serif;text-decoration:none}
+</style>
+<section id="wifi3d" aria-label="Office Wi-Fi"><div class="stg">
+ <div class="tt" id="w3t"><small>Wi-Fi</small><h2>Office Wi-Fi</h2><p>Fast in every corner. Simple to run.</p></div>
+ <div class="sc"><div class="cd" id="w3c"></div><div class="sh" id="w3s"></div></div>
+ <div class="en" id="w3e"><h3>Wi-Fi your team will love.</h3><a class="pb" href="#contact">Get a Wi-Fi quote</a></div>
+</div></section>
+<script>(()=>{const s=document.getElementById('wifi3d'),c=document.getElementById('w3c'),sh=document.getElementById('w3s'),e=document.getElementById('w3e');
+const E=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,C=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),S=(p,a,b)=>C((p-a)/(b-a));let lp=-1;
+const N=16,T=.16;let fr,bk;const mk=(src,cls,z,sc,br)=>{const i=new Image();i.src=src;i.alt='';if(cls)i.className=cls;i.dataset.z=z;i.dataset.s=sc;if(br)i.style.filter=`brightness(${br})`;c.appendChild(i);return i};
+bk=mk('ap505-back.webp','fc',-T/2,.95,0);bk.alt='Wi-Fi access point, back';
+for(let k=0;k<N;k++){const t=k/(N-1),z=-T/2+.006+(T-.012)*t,sc=.95+.05*Math.sin(t*Math.PI/2)-.02*(1-Math.sin(t*Math.PI));mk(t<.45?'ap505-edge-dark.webp':'ap505-edge-light.webp','',z,sc,(t<.45?.8+.4*t:.82+.2*t).toFixed(2))}
+fr=mk('ap505-front.webp','fc',T/2,1,0);fr.alt='Wi-Fi access point, front';
+const lay=()=>{const w=c.offsetWidth;[...c.children].forEach(el=>{const flip=el===bk?' rotateY(180deg)':'';el.style.transform=`translateZ(${(+el.dataset.z*w).toFixed(1)}px)${flip} scale(${el.dataset.s})`})};lay();addEventListener('resize',lay);
+function f(){const r=s.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=C(-r.top/(r.height-innerHeight));if(p!==lp){lp=p;
+const a=E(S(p,0,.25));let ry=0,sc=.55+.45*a;if(p>.25)ry=-15+30*S(p,.25,.45);if(p>.45)ry=15+165*E(S(p,.45,.75));if(p>.75)sc=1-.2*E(S(p,.75,.95));
+c.style.transform=`translateY(${120*(1-a)}px) rotateX(${10+50*(1-a)}deg) rotateY(${ry}deg) scale(${sc})`;sh.style.opacity=.4+.6*a;const L=Math.cos(ry*Math.PI/180);fr.style.filter=`brightness(${(.88+.14*Math.max(0,L)).toFixed(3)})`;bk.style.filter=`brightness(${(.9+.25*Math.max(0,-L)).toFixed(3)})`;e.style.opacity=p>.85?1:0}}
+requestAnimationFrame(f)}f()})();</script>
 <section class="band story" id="how"><div class="wrap">
   <div class="sv" id="sv" data-s="0" aria-hidden="true">
     <svg viewBox="0 0 520 590"><defs>
