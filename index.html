@@ -168,8 +168,8 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);fl
 <script>(()=>{const s=document.getElementById('wifi3d'),c=document.getElementById('w3c'),sh=document.getElementById('w3s'),e=document.getElementById('w3e');
 const E=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,C=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),S=(p,a,b)=>C((p-a)/(b-a));let lp=-1;
 const N=20,T=.055;let fr,bk;const mk=(src,cls,z,sc,br)=>{const i=new Image();i.src=src;i.alt='';if(cls)i.className=cls;i.dataset.z=z;i.dataset.s=sc;if(br)i.style.filter=`brightness(${br})`;c.appendChild(i);return i};
-bk=mk('ap505-back.webp','fc',-T/2,.965,0);bk.alt='Wi-Fi access point, back';
-for(let k=0;k<N;k++){const t=k/(N-1),z=-T/2+.002+(T-.004)*t;let sc,br,d=t<.25;if(d){sc=.965+.01*(t/.25);br=.7+.2*(t/.25)}else if(t<.4){const u=(t-.25)/.15;sc=.978+.022*Math.sin(u*Math.PI/2);br=.8+.05*u}else{const u=(t-.4)/.6;sc=.99+.01*Math.cos(u*Math.PI/2);br=.85+.17*u}mk(d?'ap505-edge-dark.webp':'ap505-edge-light.webp','',z,sc.toFixed(4),br.toFixed(2))}
+bk=mk('ap505-back.webp','fc',-T/2,1,0);bk.alt='Wi-Fi access point, back';
+for(let k=0;k<N;k++){const t=k/(N-1),z=-T/2+.002+(T-.004)*t;let sc,br,d=t<.3;if(d){sc=.985-.005*(t/.3);br=.7+.2*(t/.3)}else{const u=(t-.3)/.7;sc=.98+.01*Math.sin(u*Math.PI/2);br=.82+.2*u}mk(d?'ap505-edge-dark.webp':'ap505-edge-light.webp','',z,sc.toFixed(4),br.toFixed(2))}
 fr=mk('ap505-front.webp','fc',T/2,.99,0);fr.alt='Wi-Fi access point, front';
 const lay=()=>{const w=c.offsetWidth;[...c.children].forEach(el=>{const flip=el===bk?' rotateY(180deg)':'';el.style.transform=`translateZ(${(+el.dataset.z*w).toFixed(1)}px)${flip} scale(${el.dataset.s})`})};lay();addEventListener('resize',lay);
 function f(){const r=s.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=C(-r.top/(r.height-innerHeight));if(p!==lp){lp=p;
