@@ -133,10 +133,10 @@ function p(txt,cls='o'){const d=document.createElement('div');d.className=cls;d.
 function prompt(){
   if(stage==='login'){pr.textContent=host+' login:';inp.type='text'}
   else if(['pw','new','conf'].includes(stage)){pr.textContent={pw:'Password:',new:'Enter new password:',conf:'Confirm new password:'}[stage];inp.type='password'}
-  else if(stage==='boot'){pr.textContent='';inp.type='text'}
+  else if(stage==='boot'||stage==='busy'){pr.textContent='';inp.type='text'}
   else if(pend){pr.textContent=pend.q.split('\n').pop();inp.type='text'}
   else{pr.textContent=host+(mode==='config'?'(config)#':mode==='oper'?'>':'#');inp.type='text'}
-  $('#mode').textContent=stage!=='cli'?'not logged in':mode==='config'?'config mode':mode==='oper'?'operator mode (>)':'manager mode (#)';
+  $('#mode').textContent=stage==='busy'?(mode==='oper'?'operator mode (>)':'manager mode (#)'):stage!=='cli'?'not logged in':mode==='config'?'config mode':mode==='oper'?'operator mode (>)':'manager mode (#)';
   $('#hn').textContent=host;
 }
 function done(id){if(st.done[id])return;st.done[id]=1;save();tip('✔ Task complete: '+TASKS.find(t=>t.id===id).t,'ok');render()}
@@ -196,13 +196,32 @@ interface mgmt
 (simplified lab view)`
 };
 
+// ---- ping / traceroute (practice network) ----
+const NET={'192.168.1.1':{ok:1,hops:['192.168.1.1'],ms:1},'8.8.8.8':{ok:1,hops:['192.168.1.1','100.64.0.1','203.0.113.9','72.14.215.85','8.8.8.8'],ms:12},
+ '1.1.1.1':{ok:1,hops:['192.168.1.1','100.64.0.1','203.0.113.9','1.1.1.1'],ms:9},'google.com':{ip:'142.250.193.46'},'pmgnetworks.com':{ip:'185.199.108.153'}};
+NET['142.250.193.46']={ok:1,hops:['192.168.1.1','100.64.0.1','203.0.113.9','72.14.215.85','142.250.193.46'],ms:14};
+NET['185.199.108.153']={ok:1,hops:['192.168.1.1','100.64.0.1','203.0.113.9','185.199.108.153'],ms:31};
+function slow(lines,gap){let i=0;stage='busy';const go=()=>{if(i<lines.length){const l=lines[i++];p(l[0],l[1]||'o');setTimeout(go,gap)}else{stage='cli';prompt()}};go()}
+function resolve(t){t=t.toLowerCase();if(NET[t]&&NET[t].ip)return{name:t,ip:NET[t].ip};if(/^\d+\.\d+\.\d+\.\d+$/.test(t))return{name:t,ip:t};return null}
+function ping(a){const r=resolve(a.split(/\s+/)[0]);if(!r)return p('ping: unknown host '+a+' (DNS could not find it)','e');const n=NET[r.ip],L=[['PING '+r.name+' ('+r.ip+') 100(128) bytes of data.']];let rx=0,ts=[];
+ for(let i=1;i<=5;i++){if(n&&n.ok){const t=(n.ms*(0.85+Math.random()*0.3)).toFixed(1);ts.push(+t);rx++;L.push(['108 bytes from '+r.ip+': icmp_seq='+i+' ttl='+(64-(n.hops.length-1))+' time='+t+' ms'])}else L.push(['Request timed out.','e'])}
+ L.push(['']);L.push(['--- '+r.name+' ping statistics ---']);L.push([5+' packets transmitted, '+rx+' received, '+((5-rx)*20)+'% packet loss, time 4005ms',rx?'s':'e']);
+ if(rx)L.push(['rtt min/avg/max = '+Math.min(...ts)+'/'+(ts.reduce((x,y)=>x+y,0)/rx).toFixed(1)+'/'+Math.max(...ts)+' ms']);
+ tip(rx?'Ping works: the path to '+r.name+' is OK. Try traceroute '+r.name+' to see every hop.':'No reply. Try the ping ladder: ping 192.168.1.1 → ping 8.8.8.8 → ping google.com',rx?'ok':'warn');slow(L,350)}
+function trace(a){const r=resolve(a.split(/\s+/)[0]);if(!r)return p('traceroute: unknown host '+a,'e');const n=NET[r.ip];const L=[['traceroute to '+r.name+' ('+r.ip+'), 1 hops min, 30 hops max, 3 sec. timeout, 3 probes']];
+ const hops=n&&n.ok?n.hops:['192.168.1.1','100.64.0.1',null,null,null,null];
+ hops.forEach((h,i)=>{if(!h){L.push(['  '+(i+1)+'   *  *  *','e']);return}const b=(n&&n.ok?n.ms:10)*(i+1)/hops.length+0.3*(i+1);L.push(['  '+(i+1)+'   '+h.padEnd(16)+[0,1,2].map(()=>(b*(0.9+Math.random()*0.2)).toFixed(1)+'ms').join('  ')])});
+ if(!(n&&n.ok))L.push(['  ... (no more replies: the problem is after hop 2)','e']);
+ tip(n&&n.ok?'Each line is one router (hop) on the way. Hop 1 is your default gateway.':'Stars (*) mean no reply. The last hop that answered shows where the path breaks.',n&&n.ok?'ok':'warn');slow(L,450)}
+const PING={$arg:ping,$help:'  WORD  IP address or name (try 192.168.1.1, 8.8.8.8, google.com, 10.9.9.9)'},TRACE={$arg:trace,$help:'  WORD  IP address or name (try 8.8.8.8 or 10.9.9.9)'};
+
 // ---- command tree ----
 const SHOW={version:OUT.version,system:OUT.system,interface:{brief:OUT.brief},vlan:OUT.vlan,'running-config':()=>OUT.run(),'startup-config':()=>OUT.run(st.saved.host)};
-const HELP={configure:'Enter configuration mode',show:'Show running system information',write:'Write running configuration to memory',copy:'Copy a configuration',reload:'Reboot the switch',exit:'Exit current mode',end:'Return to view mode',hostname:'Set the switch name',no:'Negate a command',terminal:'Configure from the terminal',memory:'Write to startup configuration',version:'Show software version',system:'Show system information',interface:'Show interface information',brief:'Show a summary of all ports',vlan:'Show VLAN information','running-config':'Show the current (unsaved) configuration','startup-config':'Show the saved configuration','running-config ':'','startup-config ':'',clear:'Clear the screen (lab helper)',enable:'Go to manager mode (#)',disable:'Go to operator mode (>)'};
+const HELP={configure:'Enter configuration mode',show:'Show running system information',write:'Write running configuration to memory',copy:'Copy a configuration',reload:'Reboot the switch',exit:'Exit current mode',end:'Return to view mode',hostname:'Set the switch name',no:'Negate a command',terminal:'Configure from the terminal',memory:'Write to startup configuration',version:'Show software version',system:'Show system information',interface:'Show interface information',brief:'Show a summary of all ports',vlan:'Show VLAN information','running-config':'Show the current (unsaved) configuration','startup-config':'Show the saved configuration','running-config ':'','startup-config ':'',clear:'Clear the screen (lab helper)',enable:'Go to manager mode (#)',disable:'Go to operator mode (>)',ping:'Send ICMP echo requests to test reachability',traceroute:'Show every router (hop) on the path'};
 function writeMem(){st.saved.host=host;save();p('Copying configuration: [Success]','s');if(host==='SW-LAB')done('save')}
 function tree(){
-  const t={show:SHOW,write:{memory:writeMem},copy:{'running-config':{'startup-config':writeMem}},clear:()=>{out.innerHTML=''},exit:()=>{if(mode==='config'){mode='exec'}else{stage='login';p('\nLogged out.')}},end:()=>{mode='exec'}};
-  if(mode==='oper'){return {show:{version:OUT.version,system:OUT.system,interface:{brief:OUT.brief},vlan:OUT.vlan},enable:()=>{mode='exec'},exit:()=>{stage='login';p('\nLogged out.')},clear:t.clear}}
+  const t={show:SHOW,ping:PING,traceroute:TRACE,write:{memory:writeMem},copy:{'running-config':{'startup-config':writeMem}},clear:()=>{out.innerHTML=''},exit:()=>{if(mode==='config'){mode='exec'}else{stage='login';p('\nLogged out.')}},end:()=>{mode='exec'}};
+  if(mode==='oper'){return {ping:PING,traceroute:TRACE,show:{version:OUT.version,system:OUT.system,interface:{brief:OUT.brief},vlan:OUT.vlan},enable:()=>{mode='exec'},exit:()=>{stage='login';p('\nLogged out.')},clear:t.clear}}
   if(mode==='exec'){t.enable=()=>{};t.disable=()=>{mode='oper'};t.configure={terminal:()=>{mode='config';done('conf')}};t.reload=()=>{pend={q:'This will reboot the entire switch and render it unavailable\nuntil the process is complete.\nContinue (y/n)?',f:a=>{if(/^y/i.test(a))boot();}}}}
   else{t.hostname={$arg:a=>{if(!/^[A-Za-z][\w-]{0,31}$/.test(a))return p('Invalid hostname: use letters, digits, - and _ (start with a letter).','e');host=a;if(a==='SW-LAB')done('host')}};t.no={hostname:()=>{host='switch'}}}
   return t;
@@ -221,7 +240,7 @@ function run(line){
     if(m.length!==1){if(help&&i===toks.length-1&&!line.endsWith(' ?')){return p(m.length?m.join('  '):'Invalid input: '+toks[i],m.length?'h':'e')}return p(m.length?'Ambiguous command: '+toks[i]:'Invalid input: '+toks[i],'e')}
     path.push(m[0]);node=node[m[0]];
   }
-  if(help){if(typeof node==='function')return p('  <cr>','h');if(node.$arg)return p('  WORD  New name for the switch (e.g. SW-LAB)','h');return p(Object.keys(node).map(k=>'  '+k.padEnd(18)+(HELP[k]||'')).join('\n'),'h')}
+  if(help){if(typeof node==='function')return p('  <cr>','h');if(node.$arg)return p(node.$help||'  WORD  New name for the switch (e.g. SW-LAB)','h');return p(Object.keys(node).map(k=>'  '+k.padEnd(18)+(HELP[k]||'')).join('\n'),'h')}
   if(!toks.length)return;
   if(typeof node==='function'){const r=node();if(typeof r==='string')p(r)}
   else if(node.$arg)p('Command incomplete.','e');
@@ -231,7 +250,7 @@ function boot(){p('The system is going down for reboot.\n');mode='exec';host=st.
 let reloaded=false,fails=0;
 
 function enter(v){
-  if(stage==='boot')return;
+  if(stage==='boot'||stage==='busy')return;
   if(pend){const f=pend.f;p(pend.q+' '+v,'c');pend=null;f(v);prompt();return}
   if(stage==='login'){p(host+' login: '+v,'c');user=v.trim();stage='pw';return prompt()}
   if(stage==='pw'){p('Password:','c');
